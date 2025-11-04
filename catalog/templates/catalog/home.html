@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Главная</title>
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --light-bg: #f8f9fa;
+            --dark-bg: #2b2d42;
+            --text-dark: #2b2d42;
+            --text-light: #8d99ae;
+            --gradient: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7ff 0%, #f0f2ff 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1.5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand {
+            color: var(--primary-color);
+            font-weight: 800 !important;
+            font-size: 2.5rem;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-decoration {
+            position: absolute;
+            top: -50px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: var(--gradient);
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        /* Hero Section */
+        .pricing-header {
+            background: var(--gradient);
+            color: white;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 3rem !important;
+            padding: 4rem 2rem !important;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-header::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .display-4 {
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-size: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lead {
+            font-size: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Layout */
+        .main-container {
+            display: flex;
+            gap: 3rem;
+            flex: 1;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 300px;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+            margin-left: 1rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 3rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #f0f0f0;
+            font-weight: 700;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-nav a:hover {
+            background: rgba(67, 97, 238, 0.15);
+            color: var(--primary-color);
+            transform: translateX(10px);
+        }
+
+        .content-area {
+            flex: 1;
+            padding-right: 2rem;
+        }
+
+        /* Card Styles */
+        .card {
+            border: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .card-header {
+            background: var(--gradient);
+            color: white;
+            border-bottom: none;
+            padding: 2.5rem 2rem;
+            position: relative;
+        }
+
+        .card-header h4 {
+            font-weight: 700;
+            margin: 0;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .card-body {
+            padding: 3rem 2.5rem;
+            text-align: center;
+        }
+
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .pricing-card-title {
+            color: var(--primary-color);
+            font-weight: 800;
+            font-size: 3rem;
+            margin: 1.5rem 0;
+        }
+
+        .list-unstyled {
+            margin: 2.5rem 0;
+            text-align: left;
+        }
+
+        .list-unstyled li {
+            padding: 0.8rem 0;
+            position: relative;
+            padding-left: 2.5rem;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .list-unstyled li:before {
+            content: "✓";
+            color: #28a745;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            background: rgba(40, 167, 69, 0.15);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 1.2rem;
+            font-weight: 700;
+            border-radius: 60px;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(74, 110, 224, 0.4);
+        }
+
+        /* Decoration Elements */
+        .decoration-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .circle-1 {
+            width: 80px;
+            height: 80px;
+            top: 20px;
+            left: 10%;
+        }
+
+        .circle-2 {
+            width: 120px;
+            height: 120px;
+            bottom: -30px;
+            right: 15%;
+        }
+
+        /* Footer Styles */
+        .main-footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-brand {
+            text-align: center;
+        }
+
+        .footer-brand h5 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-brand p {
+            color: #adb5bd;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-top: 1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-contacts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .contact-item div {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #495057;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-bottom p {
+            color: #adb5bd;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .footer-decoration {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: var(--gradient);
+            border-radius: 50%;
+            opacity: 0.05;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+                margin-left: 0;
+                padding: 2rem 1.5rem;
+            }
+
+            .content-area {
+                padding-right: 0;
+                padding: 0 1rem;
+            }
+
+            .pricing-header {
+                padding: 3rem 1.5rem !important;
+            }
+
+            .display-4 {
+                font-size: 2.5rem;
+            }
+
+            .lead {
+                font-size: 1.3rem;
+            }
+
+            .brand {
+                font-size: 2rem;
+            }
+
+            .card-body {
+                padding: 2rem 1.5rem;
+            }
+
+            .footer-contacts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .row.text-center {
+                margin: 0 -10px;
+            }
+
+            .col-12 {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="main-header">
+    <div class="container">
+        <div class="header-decoration"></div>
+        <h1 class="brand">Skystore</h1>
+    </div>
+</header>
+
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">Skystore</h1>
+    <p class="lead">Skystore - это отличный вариант хранения ваших плагинов и примеров кода, который вы бы хотели продать</p>
+</div>
+
+<div class="container">
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h4 class="sidebar-title">🚀 Главное меню</h4>
+                <ul class="sidebar-nav">
+                    <li><a href="#">📊 Панель управления</a></li>
+                    <li><a href="#">📦 Каталог</a></li>
+                    <li><a href="#">🛒 Мои покупки</a></li>
+                    <li><a href="#">❤️ Избранное</a></li>
+                    <li><a href="#">📋 История заказов</a></li>
+                    <!-- Добавлена ссылка на контакты -->
+                    <li><a href="{% url 'catalog:contacts' %}">📞 Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4 class="sidebar-title">📁 Категории</h4>
+                <ul class="sidebar-nav">
+                    <li><a href="#">📧 Сервисы рассылок</a></li>
+                    <li><a href="#">🤖 Telegram Боты</a></li>
+                    <li><a href="#">🛠️ Полезные утилиты</a></li>
+                    <li><a href="#">🌐 Веб-приложения</a></li>
+                    <li><a href="#">⚡ Микросервисы</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content-area">
+            <div class="row text-center">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card mb-4 box-shadow">
+                        <div class="card-badge">🔥 Популярный</div>
+                        <div class="decoration-circle circle-1"></div>
+                        <div class="card-header">
+                            <h4 class="my-0 font-weight-normal">Удобный сервис рассылок</h4>
+                        </div>
+                        <div class="card-body">
+                            <span class="product-icon">📧</span>
+                            <h1 class="card-title pricing-card-title">$ 140</h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li>Неограниченная лицензия</li>
+                                <li>Приоритетная поддержка</li>
+                                <li>Установка на сервер</li>
+                                <li>Пожизненные обновления</li>
+                                <li>Доступ к исходному коду</li>
+                            </ul>
+                            <!-- Кнопка ведет на страницу контактов -->
+                            <a href="{% url 'catalog:contacts' %}" class="btn btn-lg btn-block btn-outline-primary">🛒 Купить</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card mb-4 box-shadow">
+                        <div class="card-badge" style="background: #4361ee;">🤖 Новинка</div>
+                        <div class="decoration-circle circle-2"></div>
+                        <div class="card-header">
+                            <h4 class="my-0 font-weight-normal">Telegram Бот</h4>
+                        </div>
+                        <div class="card-body">
+                            <span class="product-icon">🤖</span>
+                            <h1 class="card-title pricing-card-title">$ 99</h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li>Мультиязычная поддержка</li>
+                                <li>Панель администратора</li>
+                                <li>Интеграция с БД</li>
+                                <li>Регулярные обновления</li>
+                                <li>6 месяцев поддержки</li>
+                            </ul>
+                            <!-- Кнопка ведет на страницу контактов -->
+                            <a href="{% url 'catalog:contacts' %}" class="btn btn-lg btn-block btn-outline-primary">🛒 Купить</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card mb-4 box-shadow">
+                        <div class="card-badge" style="background: #28a745;">⭐ Выбор</div>
+                        <div class="card-header">
+                            <h4 class="my-0 font-weight-normal">Веб-утилиты</h4>
+                        </div>
+                        <div class="card-body">
+                            <span class="product-icon">🛠️</span>
+                            <h1 class="card-title pricing-card-title">$ 75</h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li>50+ полезных утилит</li>
+                                <li>Чистый код</li>
+                                <li>Полная документация</li>
+                                <li>Обновления 1 год</li>
+                                <li>Сообщество разработчиков</li>
+                            </ul>
+                            <!-- Кнопка ведет на страницу контактов -->
+                            <a href="{% url 'catalog:contacts' %}" class="btn btn-lg btn-block btn-outline-primary">🛒 Купить</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-decoration"></div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h5>Skystore</h5>
+                    <p>Ваш надежный маркетплейс для цифровых продуктов и плагинов. Мы создаем будущее цифровых технологий.</p>
+
+                    <div class="footer-contacts">
+                        <div class="contact-item">
+                            <div>📍</div>
+                            <h6>Адрес</h6>
+                            <p style="color: #adb5bd; margin: 0;">РФ, Москва, ул. Московская, д. 1</p>
+                        </div>
+                        <div class="contact-item">
+                            <div>📞</div>
+                            <h6>Телефон</h6>
+                            <p style="color: #adb5bd; margin: 0;">8 (495) 999-99-99</p>
+                        </div>
+                        <div class="contact-item">
+                            <div>📧</div>
+                            <h6>Email</h6>
+                            <p style="color: #adb5bd; margin: 0;">contact@skystore.com</p>
+                        </div>
+                        <div class="contact-item">
+                            <div>🕐</div>
+                            <h6>Время работы</h6>
+                            <p style="color: #adb5bd; margin: 0;">Пн-Пт: 9:00-18:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Skystore. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
